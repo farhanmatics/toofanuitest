@@ -1,64 +1,66 @@
-import Image from "next/image";
+import Header from "./components/Header";
+import Banner from "./components/Banner";
+import Streaming from "./components/Streaming";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <div className="min-h-screen bg-linear-to-b from-purple-950 via-purple-900 to-purple-950">
+      <Header />
+      <main className="w-full">
+        <Banner />
+        
+        {/* Additional Content Section */}
+        <section className="py-12 sm:py-16 lg:py-20">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="mb-8 sm:mb-12">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4">
+                Featured Games
+              </h2>
+              <p className="text-purple-200 text-sm sm:text-base md:text-lg max-w-2xl">
+                Discover the most exciting games in our portal
+              </p>
+            </div>
+          </div>
+          
+          {/* Horizontal Slider */}
+          <div className="relative">
+            <div className="overflow-x-auto scrollbar-hide px-4 sm:px-6 lg:px-8">
+              <div className="flex gap-4 sm:gap-6 pb-4 min-w-min">
+                {[1, 2, 3, 4, 5, 6, 7, 8].map((item) => (
+                  <div 
+                    key={item}
+                    className="flex-none w-[280px] sm:w-[320px] md:w-[360px] bg-purple-800/30 backdrop-blur-sm rounded-lg p-6 border border-purple-700/50 hover:border-purple-500 hover:bg-purple-800/50 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-purple-500/30"
+                  >
+                    <div className="aspect-video bg-purple-900/50 rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+                      <span className="text-purple-400 text-4xl font-bold">{item}</span>
+                    </div>
+                    <h3 className="text-white font-semibold text-lg mb-2">Game Title {item}</h3>
+                    <p className="text-purple-200 text-sm mb-4">
+                      Exciting gaming experience awaits you
+                    </p>
+                    <button className="w-full bg-purple-600 hover:bg-purple-500 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200">
+                      Play Now
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+            
+            {/* Gradient Fade Effects on Edges */}
+            <div className="absolute left-0 top-0 bottom-0 w-8 sm:w-16 bg-linear-to-r from-purple-950 to-transparent pointer-events-none"></div>
+            <div className="absolute right-0 top-0 bottom-0 w-8 sm:w-16 bg-linear-to-l from-purple-950 to-transparent pointer-events-none"></div>
+          </div>
+          
+          {/* Scroll Hint */}
+          <div className="text-center mt-6 sm:mt-8">
+            <p className="text-purple-300 text-xs sm:text-sm">
+              ← Scroll to explore more games →
+            </p>
+          </div>
+        </section>
+
+        {/* Streaming Section */}
+        <Streaming />
       </main>
     </div>
   );
